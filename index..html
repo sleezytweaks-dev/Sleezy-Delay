@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sleezy Delay</title>
+<meta name="claude:search" content="Sleezy Delay is a keyboard and mouse tuner with a 3D RGB keyboard you can drag to turn, a hold-time tester, delay targets and a one-tap auto tune for those targets.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a14;--panel:#13111f;--line:#262238;--fg:#f1eefc;--mute:#9a94b5;--btn:#6d5cf6;--c:#22c3ee;--glow:.75}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font:700 22px "Space Grotesk",sans-serif;margin:0}p{margin:0;color:var(--mute);line-height:1.5}
+button{font:600 13px Inter,sans-serif;color:var(--fg);background:var(--line);border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+button.go{background:var(--btn)}:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+#stage{height:340px;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--c) calc(var(--glow)*55%),var(--panel)),var(--panel) 75%)}
+#rig{position:absolute;left:50%;top:50%;width:1000px;height:250px;margin:-125px 0 0 -500px;transform-style:preserve-3d;display:flex;gap:40px;align-items:center}
+#scene{position:absolute;inset:0;perspective:1400px}
+#kb{position:relative;width:860px;height:244px;background:#0a0910;border-radius:12px;box-shadow:0 14px 0 #050409,0 30px 50px #000a,0 0 calc(var(--glow)*50px) var(--c);transform-style:preserve-3d}
+.k{position:absolute;height:34px;border-radius:6px;background:#2b2937;color:#e8e6f5;font:600 10px Inter,sans-serif;display:grid;place-items:center;padding:0;transform:translateZ(9px);box-shadow:0 5px 0 #15131d,0 6px calc(var(--glow)*14px) var(--c)}
+.k.hi{background:var(--c);color:#06121a}.k.sel{outline:2px solid #fff}.k.down{transform:translateZ(2px);box-shadow:0 1px 0 #15131d,0 0 18px var(--c);background:#fff;color:#000}
+#lcd{position:absolute;left:700px;top:12px;width:146px;height:30px;background:#000;border-radius:5px;display:grid;place-items:center;font:700 14px "Space Grotesk",monospace}
+#mouse{width:100px;height:170px;border-radius:50px 50px 46px 46px;background:linear-gradient(160deg,#3a3749,#14121c 70%);border:0;position:relative;transform:translateZ(20px);box-shadow:0 14px 0 #08070d,0 0 calc(var(--glow)*40px) var(--c);padding:0}
+#mouse::before{content:"";position:absolute;left:0;top:0;width:49px;height:70px;border-radius:50px 0 4px 0;background:var(--c)}
+#mouse::after{content:"";position:absolute;left:46px;top:18px;width:8px;height:30px;border-radius:4px;background:#000;box-shadow:0 0 8px var(--c)}
+#mouse.down{filter:brightness(1.8)}
+#colors{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+#colors button{width:28px;height:28px;border-radius:50%;padding:0;border:3px solid var(--panel)}
+#colors button[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+label{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}input[type=range]{accent-color:var(--btn);flex:1;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+.big{font:700 40px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}.big small{font-size:14px;color:var(--mute);margin-left:4px}
+.box h2{font-size:14px;margin:0}
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--btn);border-radius:16px;width:min(480px,calc(100% - 32px));padding:20px;box-shadow:0 0 60px color-mix(in srgb,var(--btn) 50%,transparent)}
+dialog::backdrop{background:#000b}dialog>div{display:flex;flex-direction:column;gap:12px}
+pre{background:#07060d;border-radius:8px;padding:10px;overflow:auto;font-size:11px;max-height:200px;margin:0;user-select:all}
+.spin{width:54px;height:54px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--c);animation:s .8s linear infinite;align-self:center}@keyframes s{to{transform:rotate(1turn)}}
+.opt{color:var(--fg)}
+#hint{position:absolute;bottom:8px;width:100%;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
+.top{display:flex;justify-content:space-between;gap:8px}.now{font-size:11px;font-weight:600;background:var(--line);border-radius:6px;padding:4px 8px;height:max-content;white-space:nowrap}
+.card input,#pop input{width:100%;margin:6px 0}.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}.row{display:flex;gap:8px;margin:10px 0}
+#pop,#run{text-align:center;width:min(360px,calc(100% - 32px))}#pop[open],#run[open]{display:flex;flex-direction:column;gap:12px}
+.huge{font:700 72px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}.huge small{font-size:18px;color:var(--mute)}
+.ring{width:84px;height:84px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--c);animation:s .8s linear infinite;align-self:center;display:grid;place-items:center;font-size:38px}
+.ring.done{animation:none;border-color:var(--c);box-shadow:0 0 30px var(--c)}
+.k.opted{background:var(--c);color:#06121a;box-shadow:0 5px 0 #15131d,0 0 16px var(--c)}.k.opted.down{background:#fff}
+.mb{position:absolute}.mb.side{background:#55516a}.mb.opted{background:var(--c);box-shadow:0 0 12px var(--c)}.chip{font-size:12px;background:var(--line);border-radius:6px;padding:4px 8px}.chip.opted{background:var(--c);color:#06121a}
+#pay{width:min(440px,calc(100% - 32px));max-height:90vh;overflow:auto}#pay[open]{display:flex;flex-direction:column;gap:10px}#pay h3{margin:6px 0 0;font-size:14px}.pm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.pm a{color:var(--c)}#pay input{font:14px Inter,sans-serif;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}#lockbar h2{font-size:16px;margin:0 0 6px}#lockbar .row{flex-wrap:wrap}
+</style>
+<main>
+<header><h1>Sleezy Delay</h1><p>Click a key to set all key delay, or the mouse to set mouse delay. Type to test your keys.</p></header>
+<div class="box" id="stage"><div id="scene"><div id="rig"><div id="kb"><div id="lcd">-- ms</div></div><button id="mouse" aria-label="Mouse left button"><span class="mb" style="left:0;top:0;width:45px;height:70px;border-radius:50px 0 4px 0"></span><span class="mb" style="right:0;top:0;width:45px;height:70px;border-radius:0 50px 0 4px"></span><span class="mb" style="left:45px;top:18px;width:10px;height:30px;border-radius:5px;z-index:1"></span><span class="mb side" style="left:-4px;top:76px;width:12px;height:26px;border-radius:4px"></span><span class="mb side" style="left:-4px;top:106px;width:12px;height:26px;border-radius:4px"></span></button></div></div><div id="hint">Drag to turn it</div></div>
+<div class="box"><div id="colors"></div><label style="margin-top:10px">Glow <input id="glow" type="range" min="0" max="100" value="75"><output id="gv">75</output></label></div>
+<div class="box" id="lockbar"><h2>&#128274; Sleezy Delay tweaks are locked</h2><p id="lockmsg">Payment is required to unlock them.</p><div class="row"><button class="go" id="unlockBtn">Unlock Sleezy Delay</button><button id="restoreBtn">Restore purchase / check status</button></div></div>
+<div class="two">
+ <div class="box card"><div class="top"><div><h2 id="mt">Mouse delay</h2><p>All mouse buttons</p></div><span class="now" id="mnow">TARGET 10 MS</span></div>
+  <div class="big"><span id="mv">10</span><small>ms</small></div><input type="range" id="mr" min="0" max="10" step="0.1" value="10" aria-labelledby="mt">
+  <div class="ticks"><span>0 ms</span><span>2.5</span><span>5</span><span>7.5</span><span>10 ms</span></div>
+  <div class="row"><button class="go" id="ma">Apply</button><button id="md">Details</button></div><p>Last click held <span id="mh">--</span> ms</p></div>
+ <div class="box card"><div class="top"><div><h2 id="kt">All key delay</h2><p>All keyboard keys</p></div><span class="now" id="know">TARGET 10 MS</span></div>
+  <div class="big"><span id="kv">10</span><small>ms</small></div><input type="range" id="kr" min="0" max="10" step="0.1" value="10" aria-labelledby="kt">
+  <div class="ticks"><span>0 ms</span><span>2.5</span><span>5</span><span>7.5</span><span>10 ms</span></div>
+  <div class="row"><button class="go" id="ka">Apply</button><button id="kd">Details</button></div><p>Last key held <span id="kh">--</span> ms</p></div>
+</div>
+<div class="box" id="optbox" style="display:flex;flex-direction:column;gap:10px"><h2>Key and mouse optimizer</h2>
+ <button class="go" id="auto">Optimize every key and mouse button</button>
+ <div id="mlist" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+ <p>Targets are for show and testing. This page does not change your PC's delay.</p>
+</div>
+</main>
+<dialog id="pop" aria-label="Set delay target"><h2 id="pt"></h2><div class="huge"><span id="pv">10</span><small>ms</small></div>
+<input type="range" id="pr" min="0" max="10" step="0.1" value="10" aria-label="Delay target"><div class="ticks"><span>0 ms</span><span>10 ms</span></div>
+<p>The number is a target, not a measured delay.</p><button class="go" id="pa">Apply</button><button id="px">Cancel</button></dialog>
+<dialog id="run" aria-live="polite"><div class="ring" id="ring"></div><h2 id="rt"></h2><p id="rs"></p></dialog>
+<dialog id="pay" aria-labelledby="payh"><h2 id="payh">Unlock Sleezy Delay</h2>
+<p>Price: <b class="price"></b>. Payment is required to unlock Sleezy Delay.</p>
+<p><b>What you get:</b> on-screen delay targets and the optimizer animation. It does <b>not</b> change your PC's input delay or make your keyboard or mouse faster.</p>
+<h3>1. Pay</h3>
+<div class="pm"><span>Cash App <b>$Eboogie112</b></span><button data-copy="$Eboogie112">Copy</button><a id="cash" target="_blank" rel="noopener">Open Cash App</a></div>
+<div class="pm"><span>PayPal <b>moneymanE0012</b></span><button data-copy="moneymanE0012">Copy</button><a id="paypal" target="_blank" rel="noopener">Open PayPal.me</a></div>
+<h3>2. How to unlock</h3>
+<p>Send your transaction ID to <b id="contact"></b>. After the payment is checked, you get an unlock code. Enter it below.</p>
+<input id="txid" placeholder="Transaction ID or payment note" aria-label="Transaction ID or payment note">
+<button id="claim">Copy message to seller</button>
+<input id="code" placeholder="Unlock code (SD-...)" aria-label="Unlock code" autocapitalize="characters">
+<button class="go" id="verify">Verify / Unlock</button>
+<p>Cash App and PayPal payments are checked by hand. Paying or typing a transaction ID does not unlock anything by itself.</p>
+<p id="paystat" role="status"></p>
+<div id="dev" hidden><h3>Dev testing</h3><div class="row"><button id="devOn">Force unlocked</button><button id="devOff">Force locked</button></div></div>
+<button id="payx">Close</button></dialog>
+<script>
+/* ===== PAYWALL CONFIG ===== */
+const PAY={
+ PRICE:"$X.XX",              // e.g. "$5.00"
+ CONTACT:"[add your contact]", // where buyers send their transaction ID
+ VERIFY_URL:"",              // your server endpoint; empty = manual codes
+ DEV_MODE:false,             // true shows test buttons. NEVER share a copy with true
+ CODE_HASHES:['fd2f4822312a821f6041d2c6fb855340920d12a25a812b7eafb45da45f2b2b08', '48e6f206d9e175b9524c25100bbe177d154b391585cb94e1469f867dc6972eb0', '1efabe0f8215f9f3aa154b89eca6c2eb6cb931df554bca5d487911c4dc1f80b8', 'a0ab34b2a6041e324ca1c6cb4c2710d47133206d0b680e925a3da9e156c37ba7', 'f5fde029399b6e048276cbb038507acce724e69c8004eac7c7955f9bcfcf2351', '93338a1784d814949567b0c0f2d0a68d3c71e3efc0a9d44db545a190b51ecf04', '4d218396cb2ad6bff0064cd0352d5aa758fd9617a307f1602b4bf28cdbb9f44f', '98ad650eeb14ac90196487a98ab90ba5b133bff671d5f84d3f5b185f71d61086', '991cbf985ed2af6ec99c731e306d0ea110f5db657f03bbc30255b4e93b56d328', 'd93acc581b00763d45ecf6f57fd6d441e6127581118ce9aaa6341fccdd5f655b'] // SHA-256 of each unlock code
+};
+/* Client-side gating is UX only: anyone who edits this file can bypass it.
+   Server contract for VERIFY_URL: POST {code, txId} -> {unlocked:true|false}.
+   The server must verify the payment (webhook or manual approval) itself. */
+const Paywall=(()=>{
+ const STORE="sleezy.entitlement",$=i=>document.getElementById(i);
+ let unlocked=false,devForce=null,saved=null,onChange=()=>{};
+ const read=()=>{try{return JSON.parse(localStorage.getItem(STORE))}catch{return null}};
+ const write=v=>{try{localStorage.setItem(STORE,JSON.stringify(v));return true}catch{return false}};
+ const isUnlocked=()=>PAY.DEV_MODE&&devForce!==null?devForce:unlocked;
+ const say=t=>{$("paystat").textContent=t;$("lockmsg").textContent=t};
+ async function sha(t){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+ /* The ONLY place that decides entitlement. Swap in real server checks here. */
+ async function check(proof){
+  if(PAY.VERIFY_URL){const r=await fetch(PAY.VERIFY_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(proof)});if(!r.ok)throw Error();return(await r.json()).unlocked===true}
+  return !!proof.code&&PAY.CODE_HASHES.includes(await sha(proof.code))}
+ async function verify(proof){
+  say("Checking...");
+  try{if(await check(proof)){unlocked=true;saved=proof;const kept=write(proof);onChange();say(kept?"Unlocked. Thank you.":"Unlocked, but this browser would not save it. Keep your code.");return true}
+   say("Not verified. Check your unlock code.")}catch{say("Could not check right now. Try again.")}
+  return false}
+ async function restore(){const p=saved||read();if(!p){say("No saved purchase in this browser. Open Unlock and enter your code.");return}await verify(p)}
+ function show(){if(!$("pay").open)$("pay").showModal()}
+ function require(){if(isUnlocked())return true;show();return false}
+ function init(cb){onChange=cb;
+  document.querySelectorAll(".price").forEach(e=>e.textContent=PAY.PRICE);$("contact").textContent=PAY.CONTACT;
+  const amt=/^\$\d+(\.\d\d)?$/.test(PAY.PRICE)?"/"+PAY.PRICE.slice(1):"";
+  $("cash").href="https://cash.app/$Eboogie112"+amt;$("paypal").href="https://paypal.me/moneymanE0012"+amt;
+  const copy=(b,t)=>{const fail=()=>say("Copy blocked. Copy this yourself: "+t);try{navigator.clipboard.writeText(t).then(()=>b.textContent="Copied",fail)}catch{fail()}};
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b,b.dataset.copy));
+  $("claim").onclick=()=>{const id=$("txid").value.trim();if(!id){say("Enter your transaction ID first.");return}copy($("claim"),"Sleezy Delay unlock request. Price: "+PAY.PRICE+". Transaction: "+id);say("Now send that message to "+PAY.CONTACT+". The app does not send it for you.")};
+  $("verify").onclick=()=>{const code=$("code").value.trim().toUpperCase(),txId=$("txid").value.trim();if(!code&&!(PAY.VERIFY_URL&&txId)){say("Enter your unlock code.");return}verify({code,txId})};
+  $("unlockBtn").onclick=show;$("restoreBtn").onclick=restore;$("payx").onclick=()=>$("pay").close();
+  if(PAY.DEV_MODE){$("dev").hidden=false;$("devOn").onclick=()=>{devForce=true;onChange()};$("devOff").onclick=()=>{devForce=false;onChange()}}
+  onChange();if(read())restore()}
+ return{init,require,isUnlocked,verify,restore,show}})();
+</script>
+<script>
+const $=id=>document.getElementById(id),kb=$("kb");
+const rows=[
+["Esc:Escape",-.5,"F1","F2","F3","F4",-.5,"F5","F6","F7","F8",-.5,"F9","F10","F11","F12"],
+["`:Backquote",..."1234567890".split(""),"-:Minus","=:Equal","Back:Backspace:2"],
+["Tab:Tab:1.5",..."QWERTYUIOP".split(""),"[:BracketLeft","]:BracketRight","\\:Backslash:1.5"],
+["Caps:CapsLock:1.75",..."ASDFGHJKL".split(""),";:Semicolon","':Quote","Enter:Enter:2.25"],
+["Shift:ShiftLeft:2.25",..."ZXCVBNM".split(""),",:Comma",".:Period","/:Slash","Shift:ShiftRight:2.75"],
+["Ctrl:ControlLeft:1.25","Win:MetaLeft:1.25","Alt:AltLeft:1.25",":Space:6.25","Alt:AltRight:1.25","Win:MetaRight:1.25","Menu:ContextMenu:1.25","Ctrl:ControlRight:1.25"]];
+const keys={},U=44;let sel="KeyF";
+rows.forEach((r,y)=>{let x=12;r.forEach(d=>{if(typeof d=="number"){x-=d*U;return}
+ let [t,c,w=1]=d.length>1&&d.includes(":")?d.split(":"):[d];
+ if(!c)c=/^\d$/.test(d)?"Digit"+d:/^[A-Z]$/.test(d)?"Key"+d:d;w=+w;
+ const b=document.createElement("button");b.className="k";b.textContent=t;b.setAttribute("aria-label",c);
+ b.style.cssText=`left:${x}px;top:${12+y*38+(y?8:0)}px;width:${w*U-5}px`;
+ if(["KeyW","KeyA","KeyS","KeyD","Space"].includes(c))b.classList.add("hi");
+ b.onpointerdown=e=>{e.stopPropagation();down(c)};b.onpointerup=b.onpointerleave=()=>up(c);
+ kb.append(b);keys[c]=b;x+=w*U})});
+[["Ins","Insert",0,1],["Home","Home",1,1],["PgUp","PageUp",2,1],["Del","Delete",0,2],["End","End",1,2],["PgDn","PageDown",2,2],["↑","ArrowUp",1,4],["←","ArrowLeft",0,5],["↓","ArrowDown",1,5],["→","ArrowRight",2,5]].forEach(([t,c,col,y])=>{
+ const b=document.createElement("button");b.className="k";b.textContent=t;b.setAttribute("aria-label",c);b.style.cssText=`left:${704+col*48}px;top:${20+y*38}px;width:43px`;
+ b.onpointerdown=e=>{e.stopPropagation();down(c)};b.onpointerup=b.onpointerleave=()=>up(c);kb.append(b);keys[c]=b});
+const t0={};
+function name(c){return c.replace(/^(Key|Digit)/,"")}
+function down(c){if(t0[c]||!keys[c])return;t0[c]=performance.now();keys[sel].classList.remove("sel");sel=c;keys[c].classList.add("down","sel");showK()}
+function up(c){if(!t0[c])return;const d=Math.round(performance.now()-t0[c]);delete t0[c];keys[c].classList.remove("down");$("kh").textContent=d}
+addEventListener("keydown",e=>{if(document.querySelector("dialog[open]")||!keys[e.code]||e.target.tagName=="INPUT"||(e.target.tagName=="BUTTON"&&!e.target.closest("#stage")))return;if(e.code!="Tab")e.preventDefault();down(e.code)});
+addEventListener("keyup",e=>up(e.code));addEventListener("blur",()=>Object.keys(t0).forEach(up));
+let m0;const mouse=$("mouse");
+mouse.onpointerdown=e=>{e.stopPropagation();if(e.button)return;m0=performance.now();mouse.classList.add("down")};
+mouse.onpointerup=mouse.onpointerleave=()=>{if(!m0)return;$("mh").textContent=Math.round(performance.now()-m0);m0=0;mouse.classList.remove("down")};
+let rx=32,ry=-6,drag;
+function place(){const s=Math.min(1,($("stage").clientWidth-20)/1030);$("rig").style.transform=`scale(${s}) rotateX(${rx}deg) rotateZ(${ry}deg)`;$("stage").style.height=Math.max(220,340*Math.max(s,.65))+"px"}
+$("stage").onpointerdown=e=>{drag=[e.clientX,e.clientY,rx,ry]};
+addEventListener("pointermove",e=>{if(!drag)return;ry=drag[3]+(e.clientX-drag[0])/8;rx=Math.max(0,Math.min(60,drag[2]-(e.clientY-drag[1])/4));place()});
+addEventListener("pointerup",()=>drag=null);addEventListener("pointercancel",()=>drag=null);addEventListener("resize",place);place();
+const cols={White:"#eef",Red:"#ff4d5e",Orange:"#ff9a2e",Yellow:"#ffd93b",Green:"#38e08a",Cyan:"#22c3ee",Blue:"#4f7cff",Purple:"#9b5cff",Pink:"#ff4fc3"};
+Object.entries(cols).forEach(([n,v])=>{const b=document.createElement("button");b.style.background=v;b.setAttribute("aria-label",n);b.setAttribute("aria-pressed",n=="Cyan");
+ b.onclick=()=>{document.documentElement.style.setProperty("--c",v);[...$("colors").children].forEach(x=>x.setAttribute("aria-pressed",x==b))};$("colors").append(b)});
+$("glow").oninput=e=>{$("gv").textContent=e.target.value;document.documentElement.style.setProperty("--glow",e.target.value/100)};
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+const tg={m:10};let who,t1,t2;
+const id=()=>who=="m"?"m":sel, label=()=>who=="m"?"Mouse":"All key";
+let base=10;const get=k=>tg[k]??base;
+function show(i,v){$(i+"v").textContent=v;$(i+"r").value=v;$(i+"now").textContent="TARGET "+v+" MS"}
+function showK(){show("k",get(sel));$("lcd").textContent=get(sel)+" ms"}
+function open(w){if(!Paywall.require())return;who=w;$("pt").textContent=label()+" delay";$("pr").value=$("pv").textContent=get(id());$("pop").showModal()}
+function apply(v){if(!Paywall.require())return;if(who=="m"){tg.m=v;show("m",v);chips.forEach((x,i)=>{if(x.classList.contains("opted"))x.textContent=mNames[i]+" "+v+" ms"})}else{for(const k in tg)if(k!="m")delete tg[k];if(tg.m===undefined)tg.m=base;base=v;showK()}
+ clearTimeout(t1);clearTimeout(t2);$("ring").className="ring";$("ring").textContent="";$("rt").textContent="Applying";$("rs").textContent=label()+" target to "+v+" ms";$("run").showModal();
+ t1=setTimeout(()=>{$("ring").className="ring done";$("ring").textContent="✓";$("rt").textContent="Target saved";$("rs").textContent=label()+" target is "+v+" ms. Your PC's delay is unchanged.";t2=setTimeout(()=>$("run").close(),2200)},1600)}
+$("pr").oninput=e=>$("pv").textContent=+e.target.value;
+$("pa").onclick=()=>{$("pop").close();apply(+$("pr").value)};$("px").onclick=()=>$("pop").close();
+["m","k"].forEach(w=>{$(w+"r").oninput=e=>$(w+"v").textContent=+e.target.value;
+ $(w+"a").onclick=()=>{who=w;apply(+$(w+"r").value)};$(w+"d").onclick=()=>open(w)});
+let px,py;$("stage").addEventListener("pointerdown",e=>{px=e.clientX;py=e.clientY},true);
+$("stage").addEventListener("click",e=>{if(Math.hypot(e.clientX-px,e.clientY-py)>6)return;if(e.target.closest("#mouse"))open("m");else if(e.target.closest(".k")){const c=e.target.closest(".k").getAttribute("aria-label");if(sel!=c){down(c);up(c)}open("k")}},true);
+const mNames=["Left click","Right click","Wheel click","Side back","Side forward"],parts=[...mouse.querySelectorAll(".mb")];
+const chips=mNames.map(n=>{const c=el("span",n,"chip");$("mlist").append(c);return c});
+let sweep;$("auto").onclick=()=>{if(!Paywall.require())return;const b=$("auto"),list=Object.keys(keys),total=list.length+mNames.length;let n=0;b.disabled=true;clearInterval(sweep);
+ list.forEach(c=>keys[c].classList.remove("opted"));parts.forEach(x=>x.classList.remove("opted"));chips.forEach((x,i)=>{x.textContent=mNames[i];x.className="chip"});
+ base=0;for(const k in tg)delete tg[k];show("m",0);showK();
+ sweep=setInterval(()=>{let label;if(n<list.length){const c=list[n];keys[c].classList.add("opted");label=name(c)}
+  else{const i=n-list.length;parts[i].classList.add("opted");chips[i].className="chip opted";chips[i].textContent=mNames[i]+" 0 ms";label=mNames[i]}
+  n++;$("lcd").textContent=n+"/"+total;b.textContent="Optimizing "+label+" ("+n+"/"+total+")";
+  if(n==total){clearInterval(sweep);b.disabled=false;b.textContent="All keys and mouse buttons set to 0 ms. Run again";$("lcd").textContent="0 ms"}},45)};
+showK();
+function lockUI(){const open=Paywall.isUnlocked();$("lockbar").hidden=open;
+ [document.querySelector(".two"),$("optbox")].forEach(e=>{e.inert=!open;e.style.opacity=open?"":".4"});
+ if(!open){clearInterval(sweep);clearTimeout(t1);clearTimeout(t2);["pop","run"].forEach(i=>$(i).close());
+  base=10;for(const k in tg)delete tg[k];tg.m=10;show("m",10);showK();
+  Object.values(keys).forEach(k=>k.classList.remove("opted"));parts.forEach(x=>x.classList.remove("opted"));chips.forEach((x,i)=>{x.textContent=mNames[i];x.className="chip"});
+  $("auto").disabled=false;$("auto").textContent="Optimize every key and mouse button"}}
+Paywall.init(lockUI);
+</script>
+
+</body></html>
